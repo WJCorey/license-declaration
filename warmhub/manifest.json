@@ -1,0 +1,82 @@
+{
+  "$schema": "https://warmhub.dev/schema/component-manifest.v1.json",
+  "component": {
+    "id": "ai.warmhub.LicenseDeclaration",
+    "name": "license-declaration",
+    "version": "0.1.0"
+  },
+  "shapes": [
+    {
+      "name": "LicenseSubject",
+      "description": "A licensable body of work in this repo that a LicenseDeclaration is asserted about. LicenseSubject/repo (seeded at install) stands for the entire contents of this repo — the repo-scope declaration's anchor. Create additional subjects only when different parts of the repo carry different licenses.",
+      "fields": {
+        "scope": {
+          "type": "string",
+          "description": "What this subject covers: 'repo' = the entire repo contents; otherwise a short slug for the covered subset (e.g. 'docs', 'raw-data')."
+        },
+        "note?": {
+          "type": "string",
+          "description": "Human clarification of the covered work's boundaries."
+        }
+      }
+    },
+    {
+      "name": "LicenseDeclaration",
+      "description": "Declares the license of a LicenseSubject. The repo-scope declaration is ALWAYS named LicenseDeclaration/repo (well-known name — resolve wh:<org>/<repo>/LicenseDeclaration/repo on any repo to find its license; the WarmHub equivalent of a root LICENSE file). licenseWref points cross-repo at the canonical License thing in warmhub-data/global.reference.licenses; being wref-typed, the substrate can list all consumers via refs --inbound. A wref-typed field holds a resolved wref or is absent — while unresolved, only spdxIdRaw/spdxExpression are set ('not linked yet'); spdxExpression with operators means 'intentionally not a single link'.",
+      "fields": {
+        "spdxIdRaw": {
+          "type": "string",
+          "description": "The declared SPDX license id as a plain string (e.g. 'CC-BY-SA-4.0'). Always present; the join key that survives even when licenseWref is unresolved."
+        },
+        "licenseWref?": {
+          "type": "wref",
+          "description": "Resolved cross-repo wref to the canonical License thing, e.g. wh:warmhub-data/global.reference.licenses/License/CC-BY-SA-4.0. Omit until resolved against the substrate; never store an unresolved string here."
+        },
+        "spdxExpression?": {
+          "type": "string",
+          "description": "Full SPDX expression for compound declarations ('MIT OR Apache-2.0', 'GPL-2.0-only WITH Classpath-exception-2.0'). When set with operators, licenseWref is intentionally absent."
+        },
+        "appliesTo?": {
+          "type": "string",
+          "description": "What kind of work the license covers: software | data | content | documentation | font | hardware | model-weights. Omit when the declaration covers everything uniformly."
+        },
+        "attributionText?": {
+          "type": "string",
+          "description": "Exact attribution line reusers should reproduce, plus any grant caveats (e.g. third-party trademarks not included)."
+        },
+        "declaredBy?": {
+          "type": "string",
+          "description": "Who made this declaration (person, org, or agent identity)."
+        },
+        "sourceUrl?": {
+          "type": "string",
+          "description": "Where the licensing terms were stated upstream, when the repo redistributes licensed material."
+        },
+        "note?": {
+          "type": "string",
+          "description": "Free-text caveats or scope clarifications."
+        }
+      }
+    }
+  ],
+  "credentials": [],
+  "subscriptions": [],
+  "seeds": [
+    {
+      "kind": "thing",
+      "shape": "LicenseSubject",
+      "name": "repo",
+      "data": {
+        "scope": "repo",
+        "note": "The entire contents of this repo as a licensable work. Assert LicenseDeclaration/repo about this thing to declare the repo's license."
+      }
+    }
+  ],
+  "health": {
+    "requires": {
+      "shapes": ["LicenseSubject", "LicenseDeclaration"],
+      "things": ["LicenseSubject/repo"]
+    }
+  },
+  "teardown": {}
+}
