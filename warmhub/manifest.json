@@ -3,12 +3,12 @@
   "component": {
     "id": "ai.warmhub.LicenseDeclaration",
     "name": "license-declaration",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "shapes": [
     {
       "name": "LicenseSubject",
-      "description": "A licensable body of work in this repo that a LicenseDeclaration is asserted about. LicenseSubject/repo (seeded at install) stands for the entire contents of this repo — the repo-scope declaration's anchor. Create additional subjects only when different parts of the repo carry different licenses.",
+      "description": "A licensable body of work in this repo that a LicenseDeclaration is asserted about. LicenseSubject/repo (seeded at install) stands for the entire contents of this repo \u2014 the repo-scope declaration's anchor. Create additional subjects only when different parts of the repo carry different licenses. Reference information, not legal advice [disclaimer draft pending legal review]: the substrate this points at passes through cited third-party sources verbatim (SPDX, choosealicense.com, Open Definition, license stewards); WarmHub does not interpret license text \u2014 verify at each assertion's sourceUrl and the license text itself.",
       "fields": {
         "scope": {
           "type": "string",
@@ -22,7 +22,7 @@
     },
     {
       "name": "LicenseDeclaration",
-      "description": "Declares the license of a LicenseSubject. The repo-scope declaration is ALWAYS named LicenseDeclaration/repo (well-known name — resolve wh:<org>/<repo>/LicenseDeclaration/repo on any repo to find its license; the WarmHub equivalent of a root LICENSE file). licenseWref points cross-repo at the canonical License thing in warmhub-data/global.reference.licenses; being wref-typed, the substrate can list all consumers via refs --inbound. A wref-typed field holds a resolved wref or is absent — while unresolved, only spdxIdRaw/spdxExpression are set ('not linked yet'); spdxExpression with operators means 'intentionally not a single link'.",
+      "description": "Declares the license of a LicenseSubject. The repo-scope declaration is ALWAYS named LicenseDeclaration/repo (well-known name \u2014 resolve wh:<org>/<repo>/LicenseDeclaration/repo on any repo to find its license; the WarmHub equivalent of a root LICENSE file). licenseWref points cross-repo at the canonical License thing in warmhub-data/global.reference.licenses; being wref-typed, the substrate can list all consumers via refs --inbound. A wref-typed field holds a resolved wref or is absent \u2014 while unresolved, only spdxIdRaw/spdxExpression are set ('not linked yet'); spdxExpression with operators means 'intentionally not a single link'. Reference information, not legal advice [disclaimer draft pending legal review]: the substrate this points at passes through cited third-party sources verbatim (SPDX, choosealicense.com, Open Definition, license stewards); WarmHub does not interpret license text \u2014 verify at each assertion's sourceUrl and the license text itself.",
       "fields": {
         "spdxIdRaw": {
           "type": "string",
@@ -74,8 +74,13 @@
   ],
   "health": {
     "requires": {
-      "shapes": ["LicenseSubject", "LicenseDeclaration"],
-      "things": ["LicenseSubject/repo"]
+      "shapes": [
+        "LicenseSubject",
+        "LicenseDeclaration"
+      ],
+      "things": [
+        "LicenseSubject/repo"
+      ]
     }
   },
   "teardown": {}

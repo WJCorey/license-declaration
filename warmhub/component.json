@@ -1,8 +1,13 @@
 {
   "id": "ai.warmhub.LicenseDeclaration",
   "name": "license-declaration",
-  "version": "0.1.0",
-  "description": "Declare your repo's license as a traversable graph fact. Creates the LicenseSubject/LicenseDeclaration shapes and seeds LicenseSubject/repo; you (or your agent) then write LicenseDeclaration/repo pointing at a canonical License thing in warmhub-data/global.reference.licenses. The WarmHub equivalent of a LICENSE file at the repo root.",
+  "version": "0.1.1",
+  "description": "Declare your repo's license as a traversable graph fact. Creates the LicenseSubject/LicenseDeclaration shapes and seeds LicenseSubject/repo; you (or your agent) then write LicenseDeclaration/repo pointing at a canonical License thing in warmhub-data/global.reference.licenses. The WarmHub equivalent of a LICENSE file at the repo root. Not legal advice; the substrate is a verbatim pass-through of cited sources.",
   "author": "WarmHub Data",
-  "tags": ["licenses", "metadata", "compliance", "reference"]
+  "tags": [
+    "licenses",
+    "metadata",
+    "compliance",
+    "reference"
+  ]
 }

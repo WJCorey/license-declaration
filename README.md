@@ -49,3 +49,9 @@ Conventions:
 ## Design notes
 
 Schema is deliberately minimal and platform-donation-shaped: this component incubates a convention proposed to become platform-native repo metadata (a peer of Readme/Agents — see warmhub/warmhub-app#7668). Component-installed declarations will remain valid verbatim if/when that lands.
+
+## Legal notice
+
+> **[Draft pending legal review]**
+
+The substrate (`warmhub-data/global.reference.licenses`) is a verbatim pass-through of cited third-party sources; WarmHub does not interpret license text and none of this is legal advice. Verify any classification, flag, or quote at the assertion's `sourceUrl` and against the license text itself before relying on it.
