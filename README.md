@@ -52,6 +52,4 @@ Schema is deliberately minimal and platform-donation-shaped: this component incu
 
 ## Legal notice
 
-> **[Draft pending legal review]**
-
 The substrate (`warmhub-data/global.reference.licenses`) is a verbatim pass-through of cited third-party sources; WarmHub does not interpret license text and none of this is legal advice. Verify any classification, flag, or quote at the assertion's `sourceUrl` and against the license text itself before relying on it.
